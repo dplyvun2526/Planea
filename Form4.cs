@@ -22,6 +22,7 @@ namespace ProyectoDeskstop
             CrearBotonEstado();
 
             Traducir();
+            txtBuscarTarea.PlaceholderText = T("Buscar tarea por título...");
             FiltrarTareas(this, EventArgs.Empty);
         }
 
@@ -38,7 +39,6 @@ namespace ProyectoDeskstop
             colResponsable.HeaderText = T("Responsable");
             colEstado.HeaderText = T("Estado");
             colPrioridad.HeaderText = T("Prioridad");
-            colHoras.HeaderText = T("Horas");
             colFecha.HeaderText = T("Fecha límite");
 
             int seleccion = cmbProyectoTarea.SelectedIndex < 0 ? 0 : cmbProyectoTarea.SelectedIndex;
@@ -93,7 +93,6 @@ namespace ProyectoDeskstop
                         t.Responsable,
                         T(t.Estado),
                         T(t.Prioridad),
-                        t.Horas,
                         t.Fecha == "Hoy" ? T("Hoy") : t.Fecha);
                 }
             }

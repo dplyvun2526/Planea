@@ -14,8 +14,6 @@ namespace ProyectoDeskstop
         public string Entrega;
         public int Completadas;
         public int Total;
-        public int HorasReales;
-        public int HorasEstimadas;
 
         public int Progreso
         {
@@ -33,7 +31,6 @@ namespace ProyectoDeskstop
         public string Responsable;
         public string Estado;
         public string Prioridad;
-        public string Horas;
         public string Fecha;
     }
 
@@ -59,9 +56,6 @@ namespace ProyectoDeskstop
             catch (Exception) { }
             return "Castellano";
         }
-        public static bool NotifTareas = true;
-        public static bool NotifFechas = true;
-        public static bool NotifProyectos = false;
 
         // Se avisa a la ventana principal para volver a traducir toda la aplicación.
         public static event Action IdiomaCambiado;
@@ -80,10 +74,6 @@ namespace ProyectoDeskstop
                 IdiomaCambiado();
             }
         }
-
-        public static double HorasEstimadasTotal = 0;
-        public static double HorasRegistradasTotal = 0;
-        public static double HorasMes = 0;
 
         public static List<Proyecto> Proyectos = new List<Proyecto>();
 

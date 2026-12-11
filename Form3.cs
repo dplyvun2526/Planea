@@ -35,8 +35,8 @@ namespace ProyectoDeskstop
             progresos = new[] { pbProgreso1, pbProgreso2, pbProgreso3, pbProgreso4 };
 
             Traducir();
+            txtBuscarProyecto.PlaceholderText = T("Buscar proyecto por nombre...");
             CrearBotonCrear();
-            ActivarClicEnTarjetas();
             FiltrarProyectos(this, EventArgs.Empty);
         }
 
@@ -44,7 +44,7 @@ namespace ProyectoDeskstop
         {
             lblProyEtiqueta.Text = T("ESPACIO DE TRABAJO");
             lblProyTitulo.Text = T("Proyectos");
-            lblProySub.Text = T("Consulta y realiza el seguimiento de todos los proyectos. Haz clic en uno para gestionar su equipo.");
+            lblProySub.Text = T("Consulta y realiza el seguimiento de todos los proyectos.");
 
             int seleccion = cmbEstadoProyecto.SelectedIndex < 0 ? 0 : cmbEstadoProyecto.SelectedIndex;
             cmbEstadoProyecto.Items.Clear();
@@ -72,33 +72,6 @@ namespace ProyectoDeskstop
             crear.Click += CrearProyecto_Click;
             crear.Visible = Datos.Rol == "Administrador"; // solo los administradores crean proyectos
             Controls.Add(crear);
-        }
-
-        // Al hacer clic en una tarjeta (o en cualquiera de sus textos) se abre la gestión del equipo.
-        private void ActivarClicEnTarjetas()
-        {
-            for (int i = 0; i < tarjetas.Length; i++)
-            {
-                int indice = i;
-                EventHandler abrir = (s, e) => AbrirEquipo(indice);
-                tarjetas[i].Cursor = Cursors.Hand;
-                tarjetas[i].Click += abrir;
-                foreach (Control c in tarjetas[i].Controls)
-                {
-                    c.Click += abrir;
-                }
-            }
-        }
-
-        private void AbrirEquipo(int indice)
-        {
-            if (indice >= visibles.Count) return;
-            if (Datos.Rol != "Administrador") return; // solo los administradores gestionan equipos
-            using (EquipoDialog d = new EquipoDialog(visibles[indice]))
-            {
-                d.ShowDialog(this);
-            }
-            RecargarDesdeApi();
         }
 
         private void CrearProyecto_Click(object sender, EventArgs e)

@@ -10,14 +10,11 @@ using System.Threading.Tasks;
 namespace ProyectoDeskstop
 {
     // DTOs que reflejan los modelos de Planea_Api (JSON en camelCase).
-    public class ApiUsuario { public int IdUser { get; set; } public string NameUser { get; set; } public string LastnameUser { get; set; } public string MailUser { get; set; } public int IdRoles { get; set; } public string NameRoles { get; set; } }
+    public class ApiUsuario { public int IdUser { get; set; } public string NameUser { get; set; } public string LastnameUser { get; set; } public string MailUser { get; set; } public string NameRoles { get; set; } }
     public class ApiProyecto { public int IdProject { get; set; } public string NameProject { get; set; } public string DescriptionProject { get; set; } public DateTime DateStartProject { get; set; } public DateTime DateSubmit { get; set; } }
-    public class ApiTarea { public int IdTask { get; set; } public string Title { get; set; } public string DescriptionTask { get; set; } public int Priority { get; set; } public DateTime StateDate { get; set; } public DateTime DueDate { get; set; } public int IdProject { get; set; } public int IdState { get; set; } }
+    public class ApiTarea { public int IdTask { get; set; } public string Title { get; set; } public string DescriptionTask { get; set; } public int Priority { get; set; } public DateTime StateDate { get; set; } public DateTime DueDate { get; set; } public int IdProject { get; set; } public int IdState { get; set; } public decimal? EstimatedHours { get; set; } }
     public class ApiEstado { public int IdState { get; set; } public string NameState { get; set; } }
-    public class ApiRol { public int IdRoles { get; set; } public string NameRoles { get; set; } }
     public class ApiAsignacion { public int IdUser { get; set; } public int IdTask { get; set; } }
-    public class ApiProyectoUsuarioRol { public int IdRoles { get; set; } public int IdUsers { get; set; } public int IdProject { get; set; } }
-    public class ApiHoras { public DateTime Date { get; set; } public int IdUser { get; set; } public int IdTask { get; set; } public string Descriptions { get; set; } public int Hours { get; set; } }
 
     public class ApiException : Exception
     {
@@ -84,7 +81,7 @@ namespace ProyectoDeskstop
         public static int Crear(string ruta, object cuerpo)
         {
             // Al crear, la API devuelve { id_xxx, mensaje }: se lee el primer entero.
-            // En las tablas de relación (asignaciones, roles de proyecto) devuelve solo un texto: se devuelve 0.
+            // En las tablas de relación (asignaciones) devuelve solo un texto: se devuelve 0.
             string respuesta = Enviar(HttpMethod.Post, ruta, cuerpo);
             try
             {
@@ -149,15 +146,14 @@ namespace ProyectoDeskstop
             List<ApiEstado> estados = Api.Lista<ApiEstado>("api/StateTasks");
             List<ApiUsuario> usuarios = Api.Lista<ApiUsuario>("api/Users");
             List<ApiAsignacion> asignaciones = Api.Lista<ApiAsignacion>("api/TaskAssignments");
-            List<ApiHoras> horas = Api.Lista<ApiHoras>("api/HourEntries");
-            List<ApiProyectoUsuarioRol> pur = Api.Lista<ApiProyectoUsuarioRol>("api/ProjectUserRoles");
-            List<ApiRol> roles = Api.Lista<ApiRol>("api/Roles");
 
-            // Cada usuario solo ve los proyectos en los que está en el equipo, con todas sus tareas.
-            HashSet<int> misProyectos = new HashSet<int>(pur.Where(r => r.IdUsers == IdUsuario).Select(r => r.IdProject));
+            // El administrador ve todos los proyectos. Un usuario ve los proyectos de los que es miembro
+            // y aquellos en los que tiene alguna tarea asignada, siempre con todas sus tareas.
+            HashSet<int> misProyectos = new HashSet<int>(Api.Lista<ApiProyecto>("api/Projects/user/" + IdUsuario).Select(p => p.IdProject));
+            HashSet<int> misTareas = new HashSet<int>(asignaciones.Where(a => a.IdUser == IdUsuario).Select(a => a.IdTask));
+            misProyectos.UnionWith(tareas.Where(t => misTareas.Contains(t.IdTask)).Select(t => t.IdProject));
             proyectos = proyectos.Where(p => misProyectos.Contains(p.IdProject)).ToList();
             tareas = tareas.Where(t => misProyectos.Contains(t.IdProject)).ToList();
-            horas = horas.Where(h => tareas.Any(t => t.IdTask == h.IdTask)).ToList();
 
             Usuarios = usuarios;
             IdEstado = new Dictionary<string, int>();
@@ -177,7 +173,6 @@ namespace ProyectoDeskstop
             {
                 ApiProyecto p = proyectos.FirstOrDefault(x => x.IdProject == t.IdProject);
                 ApiAsignacion a = asignaciones.FirstOrDefault(x => x.IdTask == t.IdTask);
-                int h = horas.Where(x => x.IdTask == t.IdTask).Sum(x => x.Hours);
                 listaTareas.Add(new Tarea
                 {
                     Id = t.IdTask,
@@ -188,7 +183,6 @@ namespace ProyectoDeskstop
                     Responsable = a != null ? usuario(a.IdUser) : "—",
                     Estado = nombreEstado.ContainsKey(t.IdState) ? nombreEstado[t.IdState] : "Pendiente",
                     Prioridad = PrioridadTexto(t.Priority),
-                    Horas = h > 0 ? h + " h" : "—",
                     Fecha = Fecha(t.DueDate)
                 });
             }
@@ -200,12 +194,9 @@ namespace ProyectoDeskstop
                 int total = deP.Count;
                 int fin = deP.Count(t => t.Estado == "Finalizada");
                 int enProg = deP.Count(t => t.Estado == "En progreso");
-                int horasReales = horas.Where(x => deP.Any(t => t.Id == x.IdTask)).Sum(x => x.Hours);
 
-                // Responsable: usuario con un rol de dirección en el proyecto; si no, el primero asignado.
-                ApiProyectoUsuarioRol resp = pur.FirstOrDefault(r => r.IdProject == p.IdProject && EsRolDireccion(roles, r.IdRoles))
-                                             ?? pur.FirstOrDefault(r => r.IdProject == p.IdProject);
-                string responsable = resp != null ? usuario(resp.IdUsers) : "—";
+                // Responsable: el primer usuario con una tarea asignada en el proyecto.
+                string responsable = deP.Select(t => t.Responsable).FirstOrDefault(r => r != "—") ?? "—";
 
                 // La API no guarda un estado de proyecto: se deduce del avance de sus tareas.
                 string estado = total > 0 && fin == total ? "En revisión" : (fin > 0 || enProg > 0 ? "En progreso" : "Planificado");
@@ -220,25 +211,12 @@ namespace ProyectoDeskstop
                     Estado = estado,
                     Entrega = Fecha(p.DateSubmit),
                     Completadas = fin,
-                    Total = total,
-                    HorasReales = horasReales,
-                    HorasEstimadas = 0 // la API no guarda horas estimadas
+                    Total = total
                 });
             }
 
             Datos.Proyectos = listaProyectos;
             Datos.Tareas = listaTareas;
-            Datos.HorasRegistradasTotal = horas.Sum(x => x.Hours);
-            Datos.HorasMes = horas.Where(x => x.Date.Year == DateTime.Today.Year && x.Date.Month == DateTime.Today.Month).Sum(x => x.Hours);
-            Datos.HorasEstimadasTotal = 0;
-        }
-
-        private static bool EsRolDireccion(List<ApiRol> roles, int idRol)
-        {
-            ApiRol r = roles.FirstOrDefault(x => x.IdRoles == idRol);
-            if (r == null) return false;
-            string n = (r.NameRoles ?? "").ToLowerInvariant();
-            return n.Contains("admin") || n.Contains("jefe") || n.Contains("respons") || n.Contains("manager") || n.Contains("lider") || n.Contains("líder");
         }
 
         // Login: la API (POST api/Users/login) comprueba el correo y la contraseña y devuelve el usuario con su rol.
@@ -270,13 +248,7 @@ namespace ProyectoDeskstop
             {
                 throw new ApiException("Solo los administradores pueden crear proyectos.");
             }
-            int id = Api.Crear("api/Projects", new ApiProyecto { NameProject = nombre, DescriptionProject = descripcion, DateStartProject = inicio, DateSubmit = entrega });
-            // Quien crea el proyecto entra en su equipo como Administrador.
-            ApiRol admin = Api.Lista<ApiRol>("api/Roles").FirstOrDefault(r => r.NameRoles == "Administrador");
-            if (id > 0 && admin != null && IdUsuario > 0)
-            {
-                Api.Crear("api/ProjectUserRoles", new ApiProyectoUsuarioRol { IdRoles = admin.IdRoles, IdUsers = IdUsuario, IdProject = id });
-            }
+            Api.Crear("api/Projects", new ApiProyecto { NameProject = nombre, DescriptionProject = descripcion, DateStartProject = inicio, DateSubmit = entrega });
         }
 
         public static void CambiarEstado(Tarea t, string estado)
