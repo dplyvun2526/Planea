@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace ProyectoDeskstop
+namespace ProyectoDeskstop.API
 {
     // DTOs que reflejan los modelos de Planea_Api (JSON en camelCase).
     public class ApiUsuario { public int IdUser { get; set; } public string NameUser { get; set; } public string LastnameUser { get; set; } public string MailUser { get; set; } public string NameRoles { get; set; } }
