@@ -1,15 +1,15 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 using static ProyectoDeskstop.Idiomas;
 
 namespace ProyectoDeskstop
 {
-    public partial class Form7 : Form
+    public partial class FormInicioSesion : Form
     {
         private string rolSeleccionado = "Usuario";
 
-        public Form7()
+        public FormInicioSesion()
         {
             InitializeComponent();
             Traducir();
@@ -102,36 +102,30 @@ namespace ProyectoDeskstop
 
         private void btnCrearCuenta_Click(object sender, EventArgs e)
         {
-            using (FormularioSimple f = new FormularioSimple(T("Crear cuenta")))
+            using (CrearCuentaDialog dialogo = new CrearCuentaDialog())
             {
-                TextBox nombre = f.Texto(T("Nombre"));
-                TextBox apellidos = f.Texto(T("Apellidos"));
-                TextBox correo = f.Texto(T("Correo electrónico"));
-                TextBox clave = f.Texto(T("Contraseña"), true);
-                TextBox clave2 = f.Texto(T("Repite la contraseña"), true);
-                f.Final(T("Crear cuenta"));
-                if (f.ShowDialog(this) != DialogResult.OK) return;
+                if (dialogo.ShowDialog(this) != DialogResult.OK) return;
 
-                if (nombre.Text.Trim() == "" || apellidos.Text.Trim() == "" || !correo.Text.Contains("@") || clave.Text == "")
+                if (dialogo.Nombre == "" || dialogo.Apellidos == "" || !dialogo.Correo.Contains("@") || dialogo.Clave == "")
                 {
                     MessageBox.Show(T("Rellena todos los campos con un correo válido."), T("Aviso"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                if (clave.Text != clave2.Text)
+                if (dialogo.Clave != dialogo.ClaveRepetida)
                 {
                     MessageBox.Show(T("Las contraseñas no coinciden."), T("Aviso"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 try
                 {
-                    Servicio.Registrar(nombre.Text.Trim(), apellidos.Text.Trim(), correo.Text.Trim(), clave.Text);
+                    Servicio.Registrar(dialogo.Nombre, dialogo.Apellidos, dialogo.Correo, dialogo.Clave);
                 }
                 catch (ApiException ex)
                 {
                     MessageBox.Show(ex.Message, "Planea", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                txtEmail.Text = correo.Text.Trim();
+                txtEmail.Text = dialogo.Correo;
                 MessageBox.Show(T("Cuenta creada. Ya puedes iniciar sesión."), "Planea", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
@@ -76,28 +76,23 @@ namespace ProyectoDeskstop
 
         private void CrearProyecto_Click(object sender, EventArgs e)
         {
-            using (FormularioSimple f = new FormularioSimple(T("Crear proyecto")))
+            using (NuevoProyectoDialog dialogo = new NuevoProyectoDialog())
             {
-                TextBox nombre = f.Texto(T("Nombre del proyecto"));
-                TextBox descripcion = f.Texto(T("Descripción"));
-                DateTimePicker inicio = f.Fecha(T("Fecha de inicio"), DateTime.Today);
-                DateTimePicker entrega = f.Fecha(T("Fecha de entrega"), DateTime.Today.AddMonths(1));
-                f.Final(T("Crear proyecto"));
-                if (f.ShowDialog(this) != DialogResult.OK) return;
+                if (dialogo.ShowDialog(this) != DialogResult.OK) return;
 
-                if (nombre.Text.Trim() == "")
+                if (dialogo.Nombre == "")
                 {
                     MessageBox.Show(T("El nombre es obligatorio."), T("Aviso"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                if (entrega.Value.Date < inicio.Value.Date)
+                if (dialogo.Entrega < dialogo.Inicio)
                 {
                     MessageBox.Show(T("La entrega no puede ser anterior al inicio."), T("Aviso"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 try
                 {
-                    Servicio.CrearProyecto(nombre.Text.Trim(), descripcion.Text.Trim(), inicio.Value.Date, entrega.Value.Date);
+                    Servicio.CrearProyecto(dialogo.Nombre, dialogo.Descripcion, dialogo.Inicio, dialogo.Entrega);
                 }
                 catch (ApiException ex)
                 {

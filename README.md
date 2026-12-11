@@ -1,4 +1,4 @@
-# Planea — aplicación de escritorio
+﻿# Planea — aplicación de escritorio
 
 Aplicación de gestión de proyectos y tareas en C# con Windows Forms (.NET 8). Trabaja contra la API [Planea_Api](https://github.com/seda-123/Planea_Api), que guarda los datos en la base de datos SQL Server del equipo.
 
@@ -15,10 +15,10 @@ Los pasos completos (descargar, arrancar la API y la app, y qué probar) están 
 
 ## Estructura
 - `Form1`: ventana principal con el menú lateral.
-- `Form2` Inicio · `Form3` Proyectos · `Form4` Tareas · `Form5` Resumen · `Form6` Ajustes · `Form7` inicio de sesión.
+- `Form2` Inicio · `Form3` Proyectos · `Form4` Tareas · `Form5` Resumen · `Form6` Ajustes · `FormInicioSesion` inicio de sesión.
 - `ApiService.cs`: llamadas HTTP a la API y conversión de sus datos a los de la interfaz.
 - `Datos.cs`: datos cargados en memoria y preferencias.
-- `FormularioSimple.cs`, `NuevaTareaDialog.cs`: diálogos.
+- `NuevaTareaDialog`, `NuevoProyectoDialog`, `CambiarEstadoDialog`, `CrearCuentaDialog`: diálogos (editables en el diseñador).
 - `Idiomas.cs`: traducciones. `Diseno.cs`: colores y dibujo.
 - `datos-iniciales.sql`: cómo crear el primer administrador.
 

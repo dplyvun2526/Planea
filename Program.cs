@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 
 namespace ProyectoDeskstop
@@ -11,7 +11,7 @@ namespace ProyectoDeskstop
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            using (Form7 login = new Form7())
+            using (FormInicioSesion login = new FormInicioSesion())
             {
                 if (login.ShowDialog() != DialogResult.OK)
                 {

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -168,16 +168,12 @@ namespace ProyectoDeskstop
             }
 
             Tarea t = mostradas[dgvTareas.CurrentRow.Index];
-            string[] estados = { "Pendiente", "En progreso", "Finalizada" }; // la BD solo tiene Pendiente, En progreso y Completada
-            using (FormularioSimple f = new FormularioSimple(T("Cambiar estado")))
+            using (CambiarEstadoDialog dialogo = new CambiarEstadoDialog(t))
             {
-                ComboBox combo = f.Lista(t.Titulo, System.Linq.Enumerable.Select(estados, s => T(s)));
-                combo.SelectedIndex = Math.Max(0, Array.IndexOf(estados, t.Estado));
-                f.Final(T("Guardar"));
-                if (f.ShowDialog(this) != DialogResult.OK) return;
+                if (dialogo.ShowDialog(this) != DialogResult.OK) return;
                 try
                 {
-                    Servicio.CambiarEstado(t, estados[combo.SelectedIndex]);
+                    Servicio.CambiarEstado(t, dialogo.Estado);
                     Servicio.Cargar();
                 }
                 catch (ApiException ex)

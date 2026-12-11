@@ -1,6 +1,6 @@
-namespace ProyectoDeskstop
+﻿namespace ProyectoDeskstop
 {
-    partial class Form7
+    partial class FormInicioSesion
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -210,7 +210,7 @@ namespace ProyectoDeskstop
             this.btnCrearCuenta.UseVisualStyleBackColor = false;
             this.btnCrearCuenta.Click += new System.EventHandler(this.btnCrearCuenta_Click);
             // 
-            // Form7
+            // FormInicioSesion
             // 
             this.AcceptButton = this.btnIniciarSesion;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -220,7 +220,7 @@ namespace ProyectoDeskstop
             this.Controls.Add(this.panelTarjeta);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
-            this.Name = "Form7";
+            this.Name = "FormInicioSesion";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Planea - Iniciar sesión";
             this.panelTarjeta.ResumeLayout(false);
