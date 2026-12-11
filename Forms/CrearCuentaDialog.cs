@@ -1,7 +1,7 @@
 ﻿using System.Windows.Forms;
 using static ProyectoDeskstop.Idiomas;
 
-namespace ProyectoDeskstop
+namespace ProyectoDeskstop.Forms
 {
     // Pide los datos de una cuenta nueva.
     public partial class CrearCuentaDialog : Form

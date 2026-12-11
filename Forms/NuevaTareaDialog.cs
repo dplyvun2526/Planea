@@ -2,7 +2,7 @@
 using System.Windows.Forms;
 using static ProyectoDeskstop.Idiomas;
 
-namespace ProyectoDeskstop
+namespace ProyectoDeskstop.Forms
 {
     // Pide los datos de una tarea nueva.
     public partial class NuevaTareaDialog : Form

@@ -2,7 +2,7 @@
 using System.Windows.Forms;
 using static ProyectoDeskstop.Idiomas;
 
-namespace ProyectoDeskstop
+namespace ProyectoDeskstop.Forms
 {
     // Pide los datos de un proyecto nuevo.
     public partial class NuevoProyectoDialog : Form

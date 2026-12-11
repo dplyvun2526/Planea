@@ -1,4 +1,4 @@
-﻿namespace ProyectoDeskstop
+﻿namespace ProyectoDeskstop.Forms
 {
     partial class CambiarEstadoDialog
     {

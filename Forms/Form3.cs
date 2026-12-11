@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
+using ProyectoDeskstop.Forms;
 using static ProyectoDeskstop.Idiomas;
 
 namespace ProyectoDeskstop

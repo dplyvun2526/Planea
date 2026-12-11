@@ -2,7 +2,7 @@
 using System.Windows.Forms;
 using static ProyectoDeskstop.Idiomas;
 
-namespace ProyectoDeskstop
+namespace ProyectoDeskstop.Forms
 {
     // Cambia el estado de una tarea.
     public partial class CambiarEstadoDialog : Form
