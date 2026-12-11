@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using static ProyectoDeskstop.Idiomas;
 
-namespace ProyectoDeskstop
+namespace ProyectoDeskstop.Forms
 {
     // Diálogo genérico creado por código: se añaden campos uno debajo de otro y se llama a Final().
     public class FormularioSimple : Form

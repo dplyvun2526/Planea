@@ -3,7 +3,7 @@ using System.Linq;
 using System.Windows.Forms;
 using static ProyectoDeskstop.Idiomas;
 
-namespace ProyectoDeskstop
+namespace ProyectoDeskstop.Forms
 {
     // Pide los datos de una tarea nueva.
     public class NuevaTareaDialog : FormularioSimple
