@@ -221,7 +221,7 @@ namespace ProyectoDeskstop
             this.lblAvatar.Location = new System.Drawing.Point(1008, 18);
             this.lblAvatar.Name = "lblAvatar";
             this.lblAvatar.Size = new System.Drawing.Size(36, 36);
-            this.lblAvatar.Text = "AS";
+            this.lblAvatar.Text = "";
             this.lblAvatar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblUsuario
@@ -232,7 +232,7 @@ namespace ProyectoDeskstop
             this.lblUsuario.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblUsuario.Location = new System.Drawing.Point(1054, 16);
             this.lblUsuario.Name = "lblUsuario";
-            this.lblUsuario.Text = "Alex Serra";
+            this.lblUsuario.Text = "";
             // 
             // lblRol
             // 
@@ -242,7 +242,7 @@ namespace ProyectoDeskstop
             this.lblRol.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblRol.Location = new System.Drawing.Point(1054, 36);
             this.lblRol.Name = "lblRol";
-            this.lblRol.Text = "Usuario";
+            this.lblRol.Text = "";
             // 
             this.panelUsuarioMenu = new System.Windows.Forms.Panel();
             this.lblAvatarMenu = new System.Windows.Forms.Label();
@@ -272,7 +272,7 @@ namespace ProyectoDeskstop
             this.lblAvatarMenu.Location = new System.Drawing.Point(14, 14);
             this.lblAvatarMenu.Name = "lblAvatarMenu";
             this.lblAvatarMenu.Size = new System.Drawing.Size(36, 36);
-            this.lblAvatarMenu.Text = "AS";
+            this.lblAvatarMenu.Text = "";
             this.lblAvatarMenu.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblAvatarMenu.Click += new System.EventHandler(this.AbrirAjustes);
             // 
@@ -284,7 +284,7 @@ namespace ProyectoDeskstop
             this.lblUsuarioMenu.ForeColor = System.Drawing.Color.White;
             this.lblUsuarioMenu.Location = new System.Drawing.Point(60, 14);
             this.lblUsuarioMenu.Name = "lblUsuarioMenu";
-            this.lblUsuarioMenu.Text = "Alex Serra";
+            this.lblUsuarioMenu.Text = "";
             this.lblUsuarioMenu.Click += new System.EventHandler(this.AbrirAjustes);
             // 
             // lblRolMenu
@@ -295,7 +295,7 @@ namespace ProyectoDeskstop
             this.lblRolMenu.ForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
             this.lblRolMenu.Location = new System.Drawing.Point(60, 34);
             this.lblRolMenu.Name = "lblRolMenu";
-            this.lblRolMenu.Text = "Usuario";
+            this.lblRolMenu.Text = "";
             this.lblRolMenu.Click += new System.EventHandler(this.AbrirAjustes);
             // 
             // Clic en el bloque de usuario de la cabecera

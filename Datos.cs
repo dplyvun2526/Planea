@@ -38,8 +38,8 @@ namespace ProyectoDeskstop
     // Datos compartidos por todas las páginas (en memoria).
     public static class Datos
     {
-        public static string Nombre = "Alex Serra";
-        public static string Email = "alex.serra@planea.es";
+        public static string Nombre = "";
+        public static string Email = "";
         public static string Rol = "Usuario";
         // El idioma elegido se recuerda entre ejecuciones (así el inicio de sesión ya sale en tu idioma).
         private static readonly string ArchivoIdioma = System.IO.Path.Combine(

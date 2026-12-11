@@ -152,7 +152,7 @@ namespace ProyectoDeskstop
             this.lblCantidadProyectos.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblCantidadProyectos.Location = new System.Drawing.Point(800, 138);
             this.lblCantidadProyectos.Name = "lblCantidadProyectos";
-            this.lblCantidadProyectos.Text = "4 proyectos";
+            this.lblCantidadProyectos.Text = "";
             // 
             // panelProyecto1
             // 

@@ -356,7 +356,7 @@ namespace ProyectoDeskstop
             this.lblProy1Nombre.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblProy1Nombre.Location = new System.Drawing.Point(15, 75);
             this.lblProy1Nombre.Name = "lblProy1Nombre";
-            this.lblProy1Nombre.Text = "Proyecto 1";
+            this.lblProy1Nombre.Text = "";
             // 
             // lblProy1Detalle
             // 
@@ -365,7 +365,7 @@ namespace ProyectoDeskstop
             this.lblProy1Detalle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProy1Detalle.Location = new System.Drawing.Point(15, 97);
             this.lblProy1Detalle.Name = "lblProy1Detalle";
-            this.lblProy1Detalle.Text = "0 de 0 tareas completadas";
+            this.lblProy1Detalle.Text = "";
             // 
             // pbProy1
             // 
@@ -380,7 +380,7 @@ namespace ProyectoDeskstop
             this.lblProy1Porcentaje.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProy1Porcentaje.Location = new System.Drawing.Point(425, 117);
             this.lblProy1Porcentaje.Name = "lblProy1Porcentaje";
-            this.lblProy1Porcentaje.Text = "0%";
+            this.lblProy1Porcentaje.Text = "";
             // 
             // lblProy1Estado
             // 
@@ -390,7 +390,7 @@ namespace ProyectoDeskstop
             this.lblProy1Estado.Location = new System.Drawing.Point(440, 75);
             this.lblProy1Estado.Name = "lblProy1Estado";
             this.lblProy1Estado.Padding = new System.Windows.Forms.Padding(6, 2, 6, 2);
-            this.lblProy1Estado.Text = "Estado";
+            this.lblProy1Estado.Text = "";
             // 
             // lblProy1Entrega
             // 
@@ -408,7 +408,7 @@ namespace ProyectoDeskstop
             this.lblProy2Nombre.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblProy2Nombre.Location = new System.Drawing.Point(15, 155);
             this.lblProy2Nombre.Name = "lblProy2Nombre";
-            this.lblProy2Nombre.Text = "Proyecto 2";
+            this.lblProy2Nombre.Text = "";
             // 
             // lblProy2Detalle
             // 
@@ -417,7 +417,7 @@ namespace ProyectoDeskstop
             this.lblProy2Detalle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProy2Detalle.Location = new System.Drawing.Point(15, 177);
             this.lblProy2Detalle.Name = "lblProy2Detalle";
-            this.lblProy2Detalle.Text = "0 de 0 tareas completadas";
+            this.lblProy2Detalle.Text = "";
             // 
             // pbProy2
             // 
@@ -432,7 +432,7 @@ namespace ProyectoDeskstop
             this.lblProy2Porcentaje.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProy2Porcentaje.Location = new System.Drawing.Point(425, 197);
             this.lblProy2Porcentaje.Name = "lblProy2Porcentaje";
-            this.lblProy2Porcentaje.Text = "0%";
+            this.lblProy2Porcentaje.Text = "";
             // 
             // lblProy2Estado
             // 
@@ -442,7 +442,7 @@ namespace ProyectoDeskstop
             this.lblProy2Estado.Location = new System.Drawing.Point(440, 155);
             this.lblProy2Estado.Name = "lblProy2Estado";
             this.lblProy2Estado.Padding = new System.Windows.Forms.Padding(6, 2, 6, 2);
-            this.lblProy2Estado.Text = "Estado";
+            this.lblProy2Estado.Text = "";
             // 
             // lblProy2Entrega
             // 
@@ -460,7 +460,7 @@ namespace ProyectoDeskstop
             this.lblProy3Nombre.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblProy3Nombre.Location = new System.Drawing.Point(15, 235);
             this.lblProy3Nombre.Name = "lblProy3Nombre";
-            this.lblProy3Nombre.Text = "Proyecto 3";
+            this.lblProy3Nombre.Text = "";
             // 
             // lblProy3Detalle
             // 
@@ -469,7 +469,7 @@ namespace ProyectoDeskstop
             this.lblProy3Detalle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProy3Detalle.Location = new System.Drawing.Point(15, 257);
             this.lblProy3Detalle.Name = "lblProy3Detalle";
-            this.lblProy3Detalle.Text = "0 de 0 tareas completadas";
+            this.lblProy3Detalle.Text = "";
             // 
             // pbProy3
             // 
@@ -484,7 +484,7 @@ namespace ProyectoDeskstop
             this.lblProy3Porcentaje.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProy3Porcentaje.Location = new System.Drawing.Point(425, 277);
             this.lblProy3Porcentaje.Name = "lblProy3Porcentaje";
-            this.lblProy3Porcentaje.Text = "0%";
+            this.lblProy3Porcentaje.Text = "";
             // 
             // lblProy3Estado
             // 
@@ -494,7 +494,7 @@ namespace ProyectoDeskstop
             this.lblProy3Estado.Location = new System.Drawing.Point(440, 235);
             this.lblProy3Estado.Name = "lblProy3Estado";
             this.lblProy3Estado.Padding = new System.Windows.Forms.Padding(6, 2, 6, 2);
-            this.lblProy3Estado.Text = "Estado";
+            this.lblProy3Estado.Text = "";
             // 
             // lblProy3Entrega
             // 
@@ -675,7 +675,7 @@ namespace ProyectoDeskstop
             this.lblProx1Titulo.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblProx1Titulo.Location = new System.Drawing.Point(12, 10);
             this.lblProx1Titulo.Name = "lblProx1Titulo";
-            this.lblProx1Titulo.Text = "Tarea";
+            this.lblProx1Titulo.Text = "";
             // 
             // lblProx1Proyecto
             // 
@@ -684,7 +684,7 @@ namespace ProyectoDeskstop
             this.lblProx1Proyecto.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProx1Proyecto.Location = new System.Drawing.Point(12, 32);
             this.lblProx1Proyecto.Name = "lblProx1Proyecto";
-            this.lblProx1Proyecto.Text = "Proyecto";
+            this.lblProx1Proyecto.Text = "";
             // 
             // lblProx1Fecha
             // 
@@ -693,7 +693,7 @@ namespace ProyectoDeskstop
             this.lblProx1Fecha.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProx1Fecha.Location = new System.Drawing.Point(12, 52);
             this.lblProx1Fecha.Name = "lblProx1Fecha";
-            this.lblProx1Fecha.Text = "Fecha";
+            this.lblProx1Fecha.Text = "";
             // 
             // lblProx1Iniciales
             // 
@@ -725,7 +725,7 @@ namespace ProyectoDeskstop
             this.lblProx2Titulo.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblProx2Titulo.Location = new System.Drawing.Point(12, 10);
             this.lblProx2Titulo.Name = "lblProx2Titulo";
-            this.lblProx2Titulo.Text = "Tarea";
+            this.lblProx2Titulo.Text = "";
             // 
             // lblProx2Proyecto
             // 
@@ -734,7 +734,7 @@ namespace ProyectoDeskstop
             this.lblProx2Proyecto.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProx2Proyecto.Location = new System.Drawing.Point(12, 32);
             this.lblProx2Proyecto.Name = "lblProx2Proyecto";
-            this.lblProx2Proyecto.Text = "Proyecto";
+            this.lblProx2Proyecto.Text = "";
             // 
             // lblProx2Fecha
             // 
@@ -743,7 +743,7 @@ namespace ProyectoDeskstop
             this.lblProx2Fecha.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProx2Fecha.Location = new System.Drawing.Point(12, 52);
             this.lblProx2Fecha.Name = "lblProx2Fecha";
-            this.lblProx2Fecha.Text = "Fecha";
+            this.lblProx2Fecha.Text = "";
             // 
             // lblProx2Iniciales
             // 
@@ -775,7 +775,7 @@ namespace ProyectoDeskstop
             this.lblProx3Titulo.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblProx3Titulo.Location = new System.Drawing.Point(12, 10);
             this.lblProx3Titulo.Name = "lblProx3Titulo";
-            this.lblProx3Titulo.Text = "Tarea";
+            this.lblProx3Titulo.Text = "";
             // 
             // lblProx3Proyecto
             // 
@@ -784,7 +784,7 @@ namespace ProyectoDeskstop
             this.lblProx3Proyecto.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProx3Proyecto.Location = new System.Drawing.Point(12, 32);
             this.lblProx3Proyecto.Name = "lblProx3Proyecto";
-            this.lblProx3Proyecto.Text = "Proyecto";
+            this.lblProx3Proyecto.Text = "";
             // 
             // lblProx3Fecha
             // 
@@ -793,7 +793,7 @@ namespace ProyectoDeskstop
             this.lblProx3Fecha.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblProx3Fecha.Location = new System.Drawing.Point(12, 52);
             this.lblProx3Fecha.Name = "lblProx3Fecha";
-            this.lblProx3Fecha.Text = "Fecha";
+            this.lblProx3Fecha.Text = "";
             // 
             // lblProx3Iniciales
             // 

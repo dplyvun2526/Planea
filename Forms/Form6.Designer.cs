@@ -222,7 +222,7 @@ namespace ProyectoDeskstop
             this.lblAvatarPerfil.Location = new System.Drawing.Point(20, 80);
             this.lblAvatarPerfil.Name = "lblAvatarPerfil";
             this.lblAvatarPerfil.Size = new System.Drawing.Size(56, 56);
-            this.lblAvatarPerfil.Text = "AS";
+            this.lblAvatarPerfil.Text = "";
             this.lblAvatarPerfil.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblPerfilNombre
@@ -232,7 +232,7 @@ namespace ProyectoDeskstop
             this.lblPerfilNombre.ForeColor = System.Drawing.Color.FromArgb(17, 24, 39);
             this.lblPerfilNombre.Location = new System.Drawing.Point(90, 84);
             this.lblPerfilNombre.Name = "lblPerfilNombre";
-            this.lblPerfilNombre.Text = "Alex Serra";
+            this.lblPerfilNombre.Text = "";
             // 
             // lblPerfilEmail
             // 
@@ -241,7 +241,7 @@ namespace ProyectoDeskstop
             this.lblPerfilEmail.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.lblPerfilEmail.Location = new System.Drawing.Point(90, 108);
             this.lblPerfilEmail.Name = "lblPerfilEmail";
-            this.lblPerfilEmail.Text = "alex.serra@planea.es";
+            this.lblPerfilEmail.Text = "";
             // 
             // lblPerfilRol
             // 
@@ -252,7 +252,7 @@ namespace ProyectoDeskstop
             this.lblPerfilRol.Location = new System.Drawing.Point(90, 130);
             this.lblPerfilRol.Name = "lblPerfilRol";
             this.lblPerfilRol.Padding = new System.Windows.Forms.Padding(6, 2, 6, 2);
-            this.lblPerfilRol.Text = "Usuario";
+            this.lblPerfilRol.Text = "";
             // 
             // panelIdioma
             // 
