@@ -10,11 +10,40 @@ using System.Threading.Tasks;
 namespace ProyectoDeskstop.API
 {
     // DTOs que reflejan los modelos de Planea_Api (JSON en camelCase).
-    public class ApiUsuario { public int IdUser { get; set; } public string NameUser { get; set; } public string LastnameUser { get; set; } public string MailUser { get; set; } public string NameRoles { get; set; } }
-    public class ApiProyecto { public int IdProject { get; set; } public string NameProject { get; set; } public string DescriptionProject { get; set; } public DateTime DateStartProject { get; set; } public DateTime DateSubmit { get; set; } }
-    public class ApiTarea { public int IdTask { get; set; } public string Title { get; set; } public string DescriptionTask { get; set; } public int Priority { get; set; } public DateTime StateDate { get; set; } public DateTime DueDate { get; set; } public int IdProject { get; set; } public int IdState { get; set; } public decimal? EstimatedHours { get; set; } }
-    public class ApiEstado { public int IdState { get; set; } public string NameState { get; set; } }
-    public class ApiAsignacion { public int IdUser { get; set; } public int IdTask { get; set; } }
+    public class ApiUsuario { 
+        public int IdUser { get; set; } 
+        public string NameUser { get; set; } 
+        public string LastnameUser { get; set; } 
+        public string MailUser { get; set; } 
+        public string NameRoles { get; set; } 
+   
+    }
+    public class ApiProyecto { 
+        public int IdProject { get; set; } 
+        public string NameProject { get; set; } 
+        public string DescriptionProject { get; set; } 
+        public DateTime DateStartProject { get; set; } 
+        public DateTime DateSubmit { get; set; } 
+    }
+    public class ApiTarea { 
+        public int IdTask { get; set; } 
+        public string Title { get; set; } 
+        public string DescriptionTask { get; set; } 
+        public int Priority { get; set; } 
+        public DateTime StateDate { get; set; } 
+        public DateTime DueDate { get; set; } 
+        public int IdProject { get; set; } 
+        public int IdState { get; set; } 
+        public decimal? EstimatedHours { get; set; } 
+    }
+    public class ApiEstado { 
+        public int IdState { get; set; } 
+        public string NameState { get; set; } 
+    }
+    public class ApiAsignacion { 
+        public int IdUser { get; set; } 
+        public int IdTask { get; set; } 
+    }
 
     public class ApiException : Exception
     {
