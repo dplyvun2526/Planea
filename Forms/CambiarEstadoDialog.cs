@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProyectoDeskstop.Modelos;
+using System;
 using System.Windows.Forms;
 using static ProyectoDeskstop.Idiomas;
 

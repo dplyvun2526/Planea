@@ -1,40 +1,9 @@
-using ProyectoDeskstop.API;
+﻿using ProyectoDeskstop.Modelos;
 using System;
 using System.Collections.Generic;
 
 namespace ProyectoDeskstop
 {
-    public class Proyecto
-    {
-        public int Id;
-        public string Nombre;
-        public string Descripcion;
-        public string Responsable;
-        public string Inicial;
-        public string Estado;
-        public string Entrega;
-        public int Completadas;
-        public int Total;
-
-        public int Progreso
-        {
-            get { return Total == 0 ? 0 : (int)Math.Round(100.0 * Completadas / Total); }
-        }
-    }
-
-    public class Tarea
-    {
-        public int Id;
-        public int IdProyecto;
-        public ApiTarea Original; // datos tal cual vienen de la API (para poder actualizarla)
-        public string Titulo;
-        public string Proyecto;
-        public string Responsable;
-        public string Estado;
-        public string Prioridad;
-        public string Fecha;
-    }
-
     // Datos compartidos por todas las páginas (en memoria).
     public static class Datos
     {
